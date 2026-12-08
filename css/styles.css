@@ -261,27 +261,25 @@ h1,h2,h3,p{margin-top:0}
 .partner-tag:hover{color:var(--ink)}
 .partner-tag:hover .partner-tag-name{color:var(--ink)}
 
-/* THE WAVE. lynxr's own gesture is the top-right arm waving, so that rect in
-   the mask moves and the mark itself stays put. A CSS transform replaces the
-   rect's transform attribute, so the resting 45deg is restated here and in
-   every keyframe */
-.partner-tag .lxr-arm{
+/* THE BLINK. lynxr is a plain circle whose ^^ eyes come alive: on hover they
+   lift a touch and blink. The circle never changes shape. The faint ring keeps
+   the soft-white body visible against the white header */
+.partner-tag .lxr-eyes{
   transform-box:view-box;
-  transform-origin:60px 62px;
-  transform:rotate(45deg);
+  transform-origin:200px 205px;
 }
-.partner-tag:hover .lxr-arm{animation:lxr-wave 1.1s var(--ease-smooth)}
-@keyframes lxr-wave{
-  0%{transform:rotate(45deg)}
-  14%{transform:rotate(20deg)}
-  30%{transform:rotate(60deg)}
-  46%{transform:rotate(24deg)}
-  62%{transform:rotate(58deg)}
-  78%{transform:rotate(30deg)}
-  100%{transform:rotate(45deg)}
+.partner-tag:hover .lxr-eyes,
+.partner-tag:focus-visible .lxr-eyes{animation:lxr-blink .9s var(--ease-smooth)}
+@keyframes lxr-blink{
+  0%{transform:none}
+  30%{transform:translateY(-10px)}
+  42%{transform:translateY(-10px) scaleY(.08)}
+  56%{transform:translateY(-10px)}
+  100%{transform:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .partner-tag:hover .lxr-arm{animation:none}
+  .partner-tag:hover .lxr-eyes,
+  .partner-tag:focus-visible .lxr-eyes{animation:none}
 }
 
 /* nav links sit dead-centre in the bar, logo left, Apply pill right */
@@ -1883,8 +1881,8 @@ body.dots-live:before{display:none}
   align-items:center;
   width:max-content;
   gap:clamp(46px,6vw,96px);
-  /* ~90px/s with six logos — lengthen this when a logo is added */
-  animation:marquee 38s linear infinite;
+  /* ~90px/s with ten logos — lengthen this when a logo is added */
+  animation:marquee 64s linear infinite;
 }
 /* each logo links out to the client's site — the strip holds still while
    the pointer is on it (or a logo has keyboard focus) so it can be clicked.
@@ -1936,6 +1934,27 @@ body.dots-live:before{display:none}
   letter-spacing:-.025em;
 }
 .tlogo-memo{gap:9px}
+
+/* Pluto is an app icon, so it gets the same rounded tile as an app icon */
+.tlogo-pluto .tl-ico{border-radius:22%}
+.tlogo-pluto{gap:10px}
+
+/* Write It publishes no wordmark file, so its "Write It_" is set in type:
+   blue W, ink letters, blue cursor bar */
+.tlogo-writeit .tl-name{font-family:Inter,Outfit,Arial,sans-serif;font-size:clamp(1.45rem,2.6vw,2rem);font-weight:800;letter-spacing:-.035em}
+.tlogo-writeit .wi-w{color:#4f9dff}
+.tlogo-writeit .wi-cursor{
+  display:inline-block;
+  width:.5em;
+  height:.13em;
+  margin-left:.14em;
+  border-radius:.06em;
+  background:#3b82f6;
+  vertical-align:baseline;
+}
+
+/* Club's wordmark is wide and heavy — a touch shorter keeps it even with the rest */
+.tlogo-club .tl-full{height:clamp(22px,2vw,28px)}
 
 /* social proof tucked into the apply pages' intro column —
    client logos on the business form, creator faces on the creator form */
